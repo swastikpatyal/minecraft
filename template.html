@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0b1a22">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<title>TeddyCraft</title>
+<meta name="description" content="TeddyCraft is an original block-world sandbox game with procedurally generated terrain, crafting, creatures, and keyboard, touch, and gamepad controls.">
+<style>/*CSS*/</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="uw"></div><div id="dmg"></div>
+<div id="hud">
+  <div id="cross"></div>
+  <div id="toast"></div>
+  <div id="debug"></div>
+  <div id="stats"><div id="hearts"></div><div id="hunger"></div></div>
+  <div id="hotbar"></div>
+</div>
+<div id="touchzone"></div>
+<div id="touch">
+  <div id="joy"><div id="knob"></div></div>
+  <div class="tb" id="bJump">&#9650;</div>
+  <div class="tb" id="bDown">&#9660;</div>
+  <div class="tb big" id="bBreak">&#9874;</div>
+  <div class="tb" id="bPlace">&#9638;</div>
+  <div class="tb sm" id="bSprint">&#187;</div>
+  <div class="tb sm" id="bFly">&#10059;</div>
+  <div class="tb sm" id="bInv">&#9636;</div>
+  <div class="tb sm" id="bPause">&#10074;&#10074;</div>
+</div>
+
+<div class="screen" id="title">
+  <div class="logo"><span>TEDDY</span><span class="b">CRAFT</span></div>
+  <div class="tag">An original block-world sandbox</div>
+  <div class="menu">
+    <button class="btn" id="btnPlay">Play</button>
+    <button class="btn" id="btnNew">New World</button>
+    <button class="btn" id="btnSettings">Settings</button>
+    <button class="btn" id="btnHelp">Controls</button>
+    <button class="btn" id="btnTitleFS">Fullscreen</button>
+    <button class="btn danger" id="btnDelete">Delete Saved World</button>
+  </div>
+  <div class="foot">Keyboard + mouse &middot; Touch &middot; Gamepad</div>
+  <div class="credits">Made by - Swastik Patyal (Chief Scientist)<br>Instagram: @swax_6.7</div>
+</div>
+
+<div class="screen" id="newworld"><div class="panel">
+  <h2>New World</h2>
+  <label class="setrow"><span>Seed (blank = random)</span><input id="seedIn" type="text" placeholder="e.g. 12345 or any word"></label>
+  <div class="modes">
+    <label class="mode"><input type="radio" name="mode" value="survival" checked><b>Survival</b><small>Health, hunger, hostile mobs, crafting</small></label>
+    <label class="mode"><input type="radio" name="mode" value="creative"><b>Creative</b><small>Unlimited blocks, flight, no damage</small></label>
+  </div>
+  <button class="btn" id="btnStart">Create World</button>
+  <button class="btn ghost" data-back>Back</button>
+</div></div>
+
+<div class="screen" id="settings"><div class="panel">
+  <h2>Settings</h2><div id="setBox"></div>
+  <button class="btn" data-back>Done</button>
+</div></div>
+
+<div class="screen" id="help"><div class="panel wide">
+  <h2>Controls</h2>
+  <div class="cols">
+    <div><h3>Keyboard + mouse</h3><p><b>WASD</b> move &middot; <b>Space</b> jump (double-tap: fly in Creative) &middot; <b>Shift</b> sprint &middot; <b>C</b> fly down<br><b>Left click</b> mine / attack (hold) &middot; <b>Right click</b> place / eat<br><b>1-9</b> or wheel: hotbar &middot; <b>E</b> inventory &amp; crafting &middot; <b>Q</b> eat &middot; <b>F3</b> debug &middot; <b>Esc</b> pause</p></div>
+    <div><h3>Touch</h3><p>Left thumb: move stick (push to the edge to sprint). Right side: drag to look.<br>Buttons: jump, mine (hold), place, sprint toggle, inventory, pause. Auto-jump is in Settings.</p></div>
+    <div><h3>Gamepad</h3><p><b>Left stick</b> move &middot; <b>Right stick</b> look &middot; <b>A</b> jump &middot; <b>RT</b> mine/attack &middot; <b>LT</b> place &middot; <b>LB/RB</b> hotbar<br><b>X</b> inventory &middot; <b>B</b> eat &middot; <b>Y</b> fly (Creative) &middot; <b>L3</b> sprint &middot; <b>Start</b> pause. D-pad/stick + A navigate menus.</p></div>
+  </div>
+  <button class="btn" data-back>Back</button>
+</div></div>
+
+<div class="screen" id="loading"><div class="panel narrow"><h2>Generating world&hellip;</h2><div class="bar"><div id="loadbar"></div></div></div></div>
+
+<div class="screen" id="pause"><div class="panel narrow">
+  <h2>Paused</h2>
+  <button class="btn" id="btnResume">Resume</button>
+  <button class="btn" id="btnPauseSet">Settings</button>
+  <button class="btn danger" id="btnQuit">Save &amp; Quit to Title</button>
+</div></div>
+
+<div class="screen" id="inv"><div class="panel wide">
+  <div class="invwrap">
+    <div><h3>Inventory</h3><div id="invGrid"></div><p class="hint">Tap a slot, then another to swap. Bottom row is your hotbar.</p></div>
+    <div class="side"><h3 id="invSideTitle"></h3><div id="invSide"></div></div>
+  </div>
+  <button class="btn" id="btnCloseInv">Close</button>
+</div></div>
+
+<div class="screen" id="dead"><div class="panel narrow"><h2 class="red">You died</h2><button class="btn" id="btnRespawn">Respawn</button></div></div>
+
+<script>/*JS*/</script>
+</body>
+</html>
